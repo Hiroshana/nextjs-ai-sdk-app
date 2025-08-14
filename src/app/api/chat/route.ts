@@ -7,7 +7,14 @@ export async function POST(req: Request) {
 
     const result = streamText({
       model: openai("gpt-4.1-nano"),
-      messages: convertToModelMessages(messages),
+      messages: [
+        {
+          role: "system",
+          content:
+            "You are a friendly teacher who explains concepts using simple analogies.",
+        },
+        ...convertToModelMessages(messages),
+      ],
     });
 
     result.usage.then((usage) => {
